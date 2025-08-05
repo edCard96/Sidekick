@@ -13,7 +13,7 @@ export default function Home() {
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center space-x-3">
               <img 
-                src="/attached_assets/Sidekick logo_1754435896222.png" 
+                src="/attached_assets/SidekickLogo.png" 
                 alt="Sidekick Logo" 
                 className="w-10 h-10"
               />
@@ -73,17 +73,34 @@ export default function Home() {
                 </Button>
               </div>
             </div>
-            <div className="relative">
-              <img 
-                src="/attached_assets/homeImage1_1754436237165.png" 
-                alt="Francisco Lindor baseball card - Professional grading example"
-                className="rounded-2xl shadow-2xl w-full"
-                data-testid="img-hero-cards"
-              />
-              <div className="absolute -bottom-4 -right-4 bg-white p-4 rounded-xl shadow-lg">
-                <div className="text-center">
-                  <div className="text-2xl font-bold text-primary">9.5</div>
-                  <div className="text-sm text-gray-600">PSA Grade</div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="relative">
+                <img 
+                  src="/homeImage1.png" 
+                  alt="Francisco Lindor baseball card - Professional grading example"
+                  className="rounded-2xl shadow-2xl w-full"
+                  data-testid="img-hero-baseball-card"
+                />
+                <div className="absolute -bottom-4 -right-4 bg-white p-4 rounded-xl shadow-lg">
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-primary">9.5</div>
+                    <div className="text-sm text-gray-600">PSA Grade</div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="relative">
+                <img 
+                  src="/PokemonCard.png" 
+                  alt="Pokemon card - Professional grading example"
+                  className="rounded-2xl shadow-2xl w-full"
+                  data-testid="img-hero-pokemon-card"
+                />
+                <div className="absolute -bottom-4 -right-4 bg-white p-4 rounded-xl shadow-lg">
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-primary">9</div>
+                    <div className="text-sm text-gray-600">PSA Grade</div>
+                  </div>
                 </div>
               </div>
             </div>

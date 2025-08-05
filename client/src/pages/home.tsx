@@ -12,12 +12,14 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center space-x-3">
-              <div className="bg-psa-blue text-white p-2 rounded-lg">
-                <i className="fas fa-credit-card text-xl"></i>
-              </div>
+              <img 
+                src="/attached_assets/Sidekick logo_1754435896222.png" 
+                alt="Sidekick Logo" 
+                className="w-10 h-10"
+              />
               <div>
                 <h1 className="text-xl font-bold text-gray-900">Sidekick</h1>
-                <p className="text-xs text-gray-500">Professional Analysis</p>
+                <p className="text-xs text-gray-500">Your Grading Buddy</p>
               </div>
             </div>
             <div className="flex items-center space-x-4">
@@ -196,12 +198,14 @@ export default function Home() {
           <div className="grid md:grid-cols-4 gap-8">
             <div className="md:col-span-2">
               <div className="flex items-center space-x-3 mb-4">
-                <div className="bg-psa-blue text-white p-2 rounded-lg">
-                  <i className="fas fa-credit-card text-xl"></i>
-                </div>
+                <img 
+                  src="/attached_assets/Sidekick logo_1754435896222.png" 
+                  alt="Sidekick Logo" 
+                  className="w-10 h-10"
+                />
                 <div>
                   <h3 className="text-xl font-bold">Sidekick</h3>
-                  <p className="text-gray-400">Professional Card Analysis</p>
+                  <p className="text-gray-400">Your Grading Buddy</p>
                 </div>
               </div>
               <p className="text-gray-400 mb-4">

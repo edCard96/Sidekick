@@ -19,29 +19,31 @@ export default function GradingBreakdown({ analysis }: GradingBreakdownProps) {
     return "grade-poor";
   };
 
+  const analysisDetails = analysis.analysisDetails as any || {};
+  
   const gradingFactors = [
     {
       name: "Corners",
       score: analysis.cornersScore,
-      notes: analysis.analysisDetails?.cornersNotes || "Corner condition assessment",
+      notes: analysisDetails.cornersNotes || "Corner condition assessment",
       icon: "fas fa-vector-square"
     },
     {
       name: "Edges", 
       score: analysis.edgesScore,
-      notes: analysis.analysisDetails?.edgesNotes || "Edge condition assessment",
+      notes: analysisDetails.edgesNotes || "Edge condition assessment",
       icon: "fas fa-border-style"
     },
     {
       name: "Centering",
       score: analysis.centeringScore,
-      notes: analysis.analysisDetails?.centeringNotes || "Centering assessment",
+      notes: analysisDetails.centeringNotes || "Centering assessment",
       icon: "fas fa-crosshairs"
     },
     {
       name: "Surface",
       score: analysis.surfaceScore,
-      notes: analysis.analysisDetails?.surfaceNotes || "Surface condition assessment",
+      notes: analysisDetails.surfaceNotes || "Surface condition assessment",
       icon: "fas fa-eye"
     }
   ];

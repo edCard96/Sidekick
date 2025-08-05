@@ -47,6 +47,7 @@ export class MemStorage implements IStorage {
     const cert: PsaCertificate = { 
       ...insertCert, 
       id,
+      grade: insertCert.grade ?? null,
       verifiedAt: new Date()
     };
     this.psaCertificates.set(insertCert.certNumber, cert);

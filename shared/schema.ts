@@ -12,7 +12,7 @@ export const cardAnalyses = pgTable("card_analyses", {
   centeringScore: real("centering_score").notNull(),
   surfaceScore: real("surface_score").notNull(),
   gradeDescription: text("grade_description").notNull(),
-  analysisDetails: json("analysis_details"),
+  analysisDetails: json("analysis_details").notNull(),
   createdAt: timestamp("created_at").default(sql`now()`).notNull(),
 });
 
@@ -20,7 +20,7 @@ export const psaCertificates = pgTable("psa_certificates", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   certNumber: varchar("cert_number").notNull().unique(),
   grade: integer("grade"),
-  cardDetails: json("card_details"),
+  cardDetails: json("card_details").notNull(),
   verifiedAt: timestamp("verified_at").default(sql`now()`).notNull(),
 });
 

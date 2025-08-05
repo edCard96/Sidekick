@@ -13,7 +13,7 @@ export default function Home() {
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center space-x-3">
               <img 
-                src="/attached_assets/SidekickLogo.png" 
+                src="/sidekick-logo.png" 
                 alt="Sidekick Logo" 
                 className="w-10 h-10"
               />
@@ -212,7 +212,7 @@ export default function Home() {
             <div className="md:col-span-2">
               <div className="flex items-center space-x-3 mb-4">
                 <img 
-                  src="/attached_assets/Sidekick logo_1754435896222.png" 
+                  src="/sidekick-logo.png" 
                   alt="Sidekick Logo" 
                   className="w-10 h-10"
                 />

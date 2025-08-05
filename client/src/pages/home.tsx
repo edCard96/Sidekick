@@ -83,7 +83,7 @@ export default function Home() {
                 />
                 <div className="absolute -bottom-4 -right-4 bg-white p-4 rounded-xl shadow-lg">
                   <div className="text-center">
-                    <div className="text-2xl font-bold text-primary">9.5</div>
+                    <div className="text-2xl font-bold text-primary">9</div>
                     <div className="text-sm text-gray-600">PSA Grade</div>
                   </div>
                 </div>
@@ -98,7 +98,7 @@ export default function Home() {
                 />
                 <div className="absolute -bottom-4 -right-4 bg-white p-4 rounded-xl shadow-lg">
                   <div className="text-center">
-                    <div className="text-2xl font-bold text-primary">9</div>
+                    <div className="text-2xl font-bold text-primary">8</div>
                     <div className="text-sm text-gray-600">PSA Grade</div>
                   </div>
                 </div>

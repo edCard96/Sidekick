@@ -1,41 +1,28 @@
 export interface PsaApiResponse {
-  IsValidRequest: boolean;
-  ServerMessage: string;
-  Grade?: number;
-  CardDetails?: any;
+  PSACert?: {
+    CertNumber: string;
+    CardGrade: string;
+    GradeDescription: string;
+    Subject: string;
+    Brand: string;
+    Year: string;
+    Category: string;
+    CardNumber: string;
+    TotalPopulation: number;
+    PopulationHigher: number;
+  };
 }
 
 export async function verifyPsaCertificate(certNumber: string): Promise<PsaApiResponse> {
-  const apiKey = import.meta.env.VITE_PSA_API_KEY;
-  
-  if (!apiKey) {
-    throw new Error('PSA API key not configured');
-  }
-
-  const response = await fetch(`https://api.psacard.com/publicapi/cert/GetByCertNumber/${certNumber}`, {
-    headers: {
-      'Authorization': `Bearer ${apiKey}`,
-      'Content-Type': 'application/json'
-    }
-  });
+  // Use our backend API endpoint instead of calling PSA directly
+  const response = await fetch(`/api/psa/verify/${certNumber}`);
 
   if (!response.ok) {
-    if (response.status === 401) {
-      throw new Error('Invalid PSA API credentials');
-    }
-    throw new Error(`PSA API request failed: ${response.status}`);
+    const error = await response.json();
+    throw new Error(error.error || 'Verification failed');
   }
 
-  const data: PsaApiResponse = await response.json();
-  
-  if (!data.IsValidRequest) {
-    throw new Error(data.ServerMessage || 'Invalid certificate number');
-  }
-
-  if (data.ServerMessage === "No data found") {
-    throw new Error('Certificate not found in PSA database');
-  }
-
+  const data = await response.json();
   return data;
 }
 

@@ -39,7 +39,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // PSA Certificate verification
-  app.post("/api/psa/verify/:certNumber", async (req, res) => {
+  app.get("/api/psa/verify/:certNumber", async (req, res) => {
     try {
       const certNumber = req.params.certNumber;
       
@@ -56,7 +56,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
         const response = await fetch(`https://api.psacard.com/publicapi/cert/GetByCertNumber/${certNumber}`, {
           headers: {
-            'Authorization': `Bearer ${psaApiKey}`,
+            'authorization': `bearer ${psaApiKey}`,
             'Content-Type': 'application/json'
           }
         });
@@ -69,19 +69,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
         }
 
         const psaData = await response.json();
+        console.log('PSA API Response:', JSON.stringify(psaData, null, 2));
         
-        if (!psaData.IsValidRequest) {
-          return res.status(400).json({ error: psaData.ServerMessage || "Invalid certificate number" });
-        }
-
-        if (psaData.ServerMessage === "No data found") {
+        // PSA API returns data in PSACert object format
+        if (!psaData.PSACert) {
           return res.status(404).json({ error: "Certificate not found" });
         }
 
-        // Store the certificate data
+        const certData = psaData.PSACert;
+        
+        // Store the certificate data with proper grade extraction
+        const gradeValue = certData.CardGrade ? parseInt(certData.CardGrade.match(/\d+/)?.[0] || '0') : null;
+        
         certificate = await storage.createPsaCertificate({
           certNumber,
-          grade: psaData.Grade || null,
+          grade: gradeValue,
           cardDetails: psaData
         });
       }

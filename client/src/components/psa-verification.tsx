@@ -15,9 +15,7 @@ export default function PsaVerification() {
 
   const verifyMutation = useMutation({
     mutationFn: async (certNum: string) => {
-      const response = await fetch(`/api/psa/verify/${certNum}`, {
-        method: 'POST',
-      });
+      const response = await fetch(`/api/psa/verify/${certNum}`);
 
       if (!response.ok) {
         const error = await response.json();

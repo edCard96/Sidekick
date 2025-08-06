@@ -1,6 +1,14 @@
 # Overview
 
-This is a card grading application called "Sidekick" that provides AI-powered analysis of trading cards. The application allows users to upload or take photos of trading cards and receive professional-grade condition assessments similar to PSA grading standards. It also includes PSA certificate verification functionality to authenticate existing graded cards.
+This is a card grading application called "Sidekick" that provides AI-powered analysis of trading cards. The application allows users to upload or take photos of trading cards and receive professional-grade condition assessments similar to PSA grading standards. It includes fully functional PSA certificate verification using authentic PSA API integration.
+
+## Recent Changes (August 2025)
+- ✅ Complete PSA API integration with authentic certificate verification
+- ✅ Custom Sidekick branding with user-provided logo and "Your Grading Buddy" tagline  
+- ✅ Homepage featuring Francisco Lindor baseball card (Grade 9) and Pokemon card (Grade 8)
+- ✅ Working card scanner with camera integration and file upload
+- ✅ AI-powered grading analysis providing detailed condition scoring
+- ✅ Responsive design optimized for both desktop and mobile devices
 
 # User Preferences
 
